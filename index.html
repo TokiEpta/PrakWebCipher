@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>Авторизація</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --panel:#0f0f10;
+      --gold:#D4AF37;
+      --muted:#9a8f6b;
+      --accent:linear-gradient(90deg, rgba(212,175,55,0.95), rgba(200,160,40,0.9));
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --shadow: 0 6px 30px rgba(0,0,0,0.7);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(212,175,55,0.03), transparent),
+                  var(--bg);
+      color:#f4f4f4;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .card{
+      width: 360px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(212,175,55,0.12);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding:22px;
+      backdrop-filter: blur(6px);
+    }
+
+    h2{
+      margin:0 0 12px 0;
+      color:var(--gold);
+      letter-spacing:0.6px;
+      font-weight:600;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    }
+
+    label{display:block; font-size:13px; color:var(--muted); margin-top:10px}
+
+    input[type="text"], input[type="password"]{
+      width:100%;
+      padding:10px 12px;
+      margin-top:8px;
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,0.04);
+      color:#fff;
+      border-radius:8px;
+      outline:none;
+      transition: box-shadow .12s, border-color .12s;
+    }
+    input:focus{
+      border-color: rgba(212,175,55,0.7);
+      box-shadow: 0 6px 18px rgba(212,175,55,0.06);
+    }
+
+    .row{
+      display:flex; gap:10px; align-items:center; margin-top:12px;
+    }
+
+    .check{accent-color:var(--gold)}
+
+    button{
+      width:100%;
+      margin-top:16px;
+      padding:10px 12px;
+      border-radius:10px;
+      border: none;
+      cursor:pointer;
+      background: var(--accent);
+      color: #0b0b0b;
+      font-weight:600;
+      letter-spacing:0.4px;
+      box-shadow: 0 6px 18px rgba(212,175,55,0.12);
+    }
+
+    .hint{
+      margin-top:12px;
+      font-size:13px;
+      color:var(--muted);
+      text-align:center;
+    }
+
+    .stripe{
+      height:6px;
+      border-radius:10px;
+      background: linear-gradient(90deg, rgba(212,175,55,1), rgba(255,215,100,0.6));
+      margin-bottom:14px;
+    }
+
+    @media (max-width:420px){
+      .card{width:100%;}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div class="stripe" aria-hidden="true"></div>
+    <h2>Вхід у систему</h2>
+
+    <form id="form" autocomplete="off">
+      <label for="name">Ім'я</label>
+      <input type="text" id="name" placeholder="Ім'я" required>
+
+      <label for="surname">Прізвище</label>
+      <input type="text" id="surname" placeholder="Прізвище" required>
+
+      <label for="password">Пароль</label>
+      <input type="password" id="password" placeholder="Пароль" required>
+
+      <div class="row">
+        <label style="margin:0; font-size:13px"><input type="checkbox" class="check"> Показати пароль</label>
+      </div>
+
+      <button type="submit">Увійти</button>
+      <div class="hint">Тема: Шифрування даних в web-застосунках</div>
+    </form>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

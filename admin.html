@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <title>Адміністратор</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --bg:#070707;
+      --panel:#0e0e0e;
+      --gold:#D4AF37;
+      --muted:#b7ad8f;
+      --radius:12px;
+      --shadow: 0 10px 40px rgba(0,0,0,0.7);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #080808 0%, #0b0b0b 100%);
+      color:#fff;
+      padding:28px;
+    }
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    h1{margin:0;color:var(--gold);font-weight:600}
+
+    .card{
+      margin-top:18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(212,175,55,0.10);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+    }
+
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    thead th{
+      text-align:left;padding:12px 14px;
+      background: linear-gradient(90deg, rgba(212,175,55,0.08), rgba(212,175,55,0.02));
+      color:var(--gold);
+      border-bottom:1px solid rgba(255,255,255,0.04);
+    }
+
+    tbody td{
+      padding:12px 14px;
+      border-bottom:1px dashed rgba(255,255,255,0.03);
+      color:#eae6da;
+    }
+
+    tbody tr:nth-child(even) td{background: rgba(255,255,255,0.01)}
+    #logout{
+      background:transparent;
+      border:1px solid rgba(212,175,55,0.18);
+      color:var(--gold);
+      padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600;
+    }
+
+    .note{margin-top:12px;color:var(--muted); font-size:13px}
+    @media (max-width:720px){
+      thead th, tbody td{padding:10px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Панель адміністратора</h1>
+    <div>
+      <button id="logout">Вийти</button>
+    </div>
+  </header>
+
+  <div class="card" role="region" aria-label="Список користувачів">
+    <table>
+      <thead>
+        <tr><th>#</th><th>Ім’я</th><th>Прізвище</th><th>Пароль</th></tr>
+      </thead>
+      <tbody id="usersTable"></tbody>
+    </table>
+    <div class="note">Паролі і дані показані у розшифрованому вигляді для адміністратора.</div>
+  </div>
+
+  <script>
+    function decodeRot13(str) {
+      return str.replace(/[A-Za-z0-9]/g, c => "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"[
+        "nopqrstuvwxyzabcdefghijklmNOPQRSTUVWXYZABCDEFGHIJKLM5678901234".indexOf(c)
+      ]);
+    }
+
+    const usersFromStorage = JSON.parse(localStorage.getItem("usersInformation")) || [];
+    const table = document.getElementById("usersTable");
+
+    usersFromStorage.forEach((u, i) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${i + 1}</td>
+        <td>${decodeRot13(u.name)}</td>
+        <td>${decodeRot13(u.surname)}</td>
+        <td>${decodeRot13(u.password)}</td>`;
+      table.appendChild(row);
+    });
+
+    document.getElementById("logout").onclick = () => {
+      localStorage.setItem("isAdmin", false);
+      location.href = "index.html";
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <title>Користувач</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --bg:#060606;
+      --gold:#D4AF37;
+      --muted:#c9bfa0;
+      --card:#0f0f0f;
+      --radius:12px;
+      --shadow: 0 10px 40px rgba(0,0,0,0.7);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;padding:28px;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg,#050505 0%, #0a0a0a 100%);
+      color:#efeae0;
+    }
+
+    .wrap{max-width:900px;margin:0 auto}
+    header{display:flex; align-items:center; justify-content:space-between; gap:16px}
+    h1{margin:0;color:var(--gold); font-weight:600}
+
+    .card{
+      margin-top:18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(212,175,55,0.08);
+      padding:20px;border-radius:var(--radius);box-shadow:var(--shadow)
+    }
+
+    p{line-height:1.6;color:var(--muted); font-size:15px}
+    #logout{background:transparent;border:1px solid rgba(212,175,55,0.16);color:var(--gold);padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Ласкаво просимо, користувач</h1>
+      <div><button id="logout">Вийти</button></div>
+    </header>
+
+    <div class="card">
+      <h2 style="color:var(--gold); margin-top:0">Що таке симетричне шифрування?</h2>
+      <p>
+        Симетричне шифрування – метод, де один ключ використовується для
+        шифрування й дешифрування даних. Приклади: AES (сучасний стандарт), DES (застарілий), RC4 (небезпечний).
+        Симетричні алгоритми швидкі й ефективні для великих обсягів даних, але потребують
+        безпечного обміну ключами між сторонами. У практичних web-застосунках AES у поєднанні з TLS
+        – стандартний підхід для захисту даних.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("logout").onclick = () => {
+      localStorage.setItem("isUser", false);
+      location.href = "index.html";
+    };
+  </script>
+</body>
+</html>
